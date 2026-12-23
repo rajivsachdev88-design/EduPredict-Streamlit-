@@ -28,9 +28,16 @@ def load_metadata() -> dict:
 
 @lru_cache(maxsize=None)
 def load_model(version: str, model_name: str):
-    path = MODELS_DIR / f"{version}__{model_name.replace(' ', '_')}.joblib"
-    return joblib.load(path)
+    stem = f"{version}__{model_name.replace(' ', '_')}"
+    if model_name == "XGBoost":
+        from sklearn.pipeline import Pipeline
+        from xgboost import XGBRegressor
 
+        preprocess = joblib.load(MODELS_DIR / f"{stem}_preprocess.joblib")
+        booster = XGBRegressor()
+        booster.load_model(MODELS_DIR / f"{stem}.json")
+        return Pipeline([("preprocess", preprocess), ("model", booster)])
+    return joblib.load(MODELS_DIR / f"{stem}.joblib")
 
 @lru_cache(maxsize=1)
 def load_dataset() -> pd.DataFrame:
