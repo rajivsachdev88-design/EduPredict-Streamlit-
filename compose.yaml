@@ -1,0 +1,12 @@
+services:
+  edupredict:
+    build: .
+    image: edupredict:local
+    ports:
+      - "8501:8501"
+    volumes:
+      - edupredict-data:/app/database
+    restart: unless-stopped
+
+volumes:
+  edupredict-data:
