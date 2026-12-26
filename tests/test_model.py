@@ -34,5 +34,5 @@ def test_missing_feature_is_rejected(early_features):
 def test_risk_rule_threshold():
     assert risk_status(9.99) == "At Risk"
     assert risk_status(0) == "At Risk"
-    assert risk_status(10) == "Likely to pass"
+    assert risk_status(10) == "Likely to Pass"
     assert risk_status(20) == "Likely to Pass"
